@@ -1,0 +1,358 @@
+/* Rumpus: the home page.
+   Loaded after style.css, which brings the colours, the buttons, the pads
+   and the tokens. A TV can open this page to start a big-screen room, so
+   the same limits apply: no flex gap, no clamp(), no aspect-ratio, no inset.
+
+   The page is a stack of full-width floods of colour, the way the game
+   floods the screen for each mini-game. */
+
+.wrap { max-width: 70rem; margin: 0 auto; padding: 0 1.25rem; }
+
+.band { padding: 3.5rem 0 4rem; }
+.band-chalk { background: var(--chalk); color: var(--ink); }
+.band-ink { background: var(--ink); }
+.band-sun { background: var(--sun); color: var(--ink); }
+.band h2 { font-size: 2.3rem; max-width: 13em; }
+.lead { font-size: 1.15rem; line-height: 1.45; font-weight: 500; max-width: 34em; margin-top: 1rem; }
+
+/* Links from the bar land below it. */
+.hero, .band { scroll-margin-top: 3.75rem; }
+#join { scroll-margin-top: 5rem; }
+
+/* On a light flood the focus ring is ink. */
+.band-chalk a:focus, .band-chalk button:focus, .band-sun a:focus,
+.door-join input:focus, .door-join button:focus { outline-color: var(--ink); }
+
+.btn-ink { background: var(--ink); color: var(--chalk); box-shadow: 0 .26em 0 rgba(14, 11, 51, .35); }
+.btn-ink:active { box-shadow: 0 .08em 0 rgba(14, 11, 51, .35); }
+.btn-quiet, .btn-quiet:active { background: none; color: var(--chalk); box-shadow: inset 0 0 0 3px var(--chalk); }
+
+/* -------------------------------------------------------------- bar */
+
+.nav { position: -webkit-sticky; position: sticky; top: 0; z-index: 10; background: var(--ink); }
+.nav-in { display: flex; align-items: center; height: 3.75rem; }
+.nav-mark { margin-right: auto; font-family: var(--display); font-size: 1.75rem; line-height: 1; color: var(--sun); text-decoration: none; }
+.nav nav { display: none; }
+.nav nav a { margin-right: 1.7rem; font-weight: 700; text-decoration: none; }
+.nav nav a:hover, .nav nav a.is-here { color: var(--sun); }
+/* English and Italian. On a phone only the other language is offered. */
+.nav-lang { margin-right: .8rem; font-weight: 800; font-size: .9rem; white-space: nowrap; }
+.nav-lang a { display: inline-block; padding: .32em .6em; border-radius: 999px; text-decoration: none; box-shadow: inset 0 0 0 2px rgba(255, 251, 242, .45); }
+.nav-lang a:hover { color: var(--sun); }
+.nav-lang a[aria-current] { display: none; }
+/* Fills from left to right as the page is scrolled. home.js adds it. */
+.nav-gauge { position: absolute; left: 0; right: 0; bottom: 0; height: .28rem; background: var(--sun); transform: scaleX(0); transform-origin: left center; }
+.nav-go, .nav-go:active { font-size: 1.05rem; padding: .6em 1.1em .66em; box-shadow: none; transform: none; }
+
+/* ------------------------------------------------------------- hero */
+
+.hero { padding: 2rem 0 3rem; overflow: hidden; }
+.wordmark {
+  display: block;
+  font-size: 23vw;
+  line-height: .9;
+  color: var(--sun);
+  margin: .6rem 0 0 -.03em;
+  white-space: nowrap;
+}
+/* The letters refuse to stand in line. They drop in once, when the page opens. */
+.wordmark span { display: inline-block; animation: land .7s cubic-bezier(.16, 1, .3, 1) backwards; }
+.wordmark span:nth-child(1) { transform: rotate(-6deg); }
+.wordmark span:nth-child(2) { transform: translateY(.05em) rotate(4deg); animation-delay: .07s; }
+.wordmark span:nth-child(3) { transform: translateY(-.03em) rotate(-3deg); animation-delay: .14s; }
+.wordmark span:nth-child(4) { transform: translateY(.06em) rotate(7deg); animation-delay: .21s; }
+.wordmark span:nth-child(5) { transform: rotate(-5deg); animation-delay: .28s; }
+.wordmark span:nth-child(6) { transform: translateY(.03em) rotate(5deg); animation-delay: .35s; }
+/* As the hero scrolls away home.js takes --s from 0 to 1 and the letters
+   fly apart, each at its own pace. A browser that can't do the sum keeps
+   the lines above. */
+.wordmark span:nth-child(1) { transform: translateY(calc(var(--s, 0) * -.5em)) rotate(calc(-6deg - var(--s, 0) * 24deg)); }
+.wordmark span:nth-child(2) { transform: translateY(calc(.05em - var(--s, 0) * 1.1em)) rotate(calc(4deg + var(--s, 0) * 30deg)); }
+.wordmark span:nth-child(3) { transform: translateY(calc(-.03em - var(--s, 0) * .3em)) rotate(calc(-3deg - var(--s, 0) * 16deg)); }
+.wordmark span:nth-child(4) { transform: translateY(calc(.06em - var(--s, 0) * 1.4em)) rotate(calc(7deg + var(--s, 0) * 40deg)); }
+.wordmark span:nth-child(5) { transform: translateY(calc(var(--s, 0) * -.7em)) rotate(calc(-5deg - var(--s, 0) * 28deg)); }
+.wordmark span:nth-child(6) { transform: translateY(calc(.03em - var(--s, 0) * .9em)) rotate(calc(5deg + var(--s, 0) * 22deg)); }
+@keyframes land { from { transform: translateY(-1.5em) rotate(0deg); } }
+
+.hero-line { display: block; font-size: 2rem; line-height: 1.08; margin-top: 1.7rem; max-width: 10.5em; }
+/* The Italian line is longer; given more room it still breaks in two. */
+html[lang="it"] .hero-line { max-width: 13em; }
+.hero-pitch { font-size: 1.2rem; line-height: 1.4; font-weight: 500; max-width: 27em; margin-top: 1rem; }
+.hero-go { margin-top: 1.7rem; }
+.hero-go .btn { margin: 0 .7rem .9rem 0; }
+.hero-facts { list-style: none; margin: .6rem 0 0; padding: 0; }
+.hero-facts li {
+  display: inline-block; margin: 0 .4rem .5rem 0; padding: .3em .85em;
+  border-radius: 999px; background: var(--shade); font-weight: 700; font-size: .95rem;
+}
+
+/* A board that plays Splat by itself. The visitor can join in. It hangs
+   back a little as the hero scrolls away. */
+.demo { margin-top: 2.6rem; transform: translateY(calc(var(--s, 0) * 2.5rem)); }
+.demo-say { font-weight: 700; font-size: 1.1rem; line-height: 1.5; max-width: 21em; margin-bottom: .9rem; }
+.demo-say .tok { font-size: 1.6em; margin: -.25em .1em 0; }
+.demo .pads { width: 86vw; height: 86vw; --tok: 19vw; }
+/* On this page a finger on the board must still be able to scroll. */
+.demo .pad { touch-action: manipulation; }
+.demo-score { margin-top: .9rem; font-weight: 700; }
+.demo-score b { font-family: var(--display); font-weight: 400; font-size: 1.7rem; line-height: 1; color: var(--sun); margin-left: .3rem; vertical-align: -.12em; }
+
+/* The names of the games roll by under the hero. */
+.ticker { background: var(--ink); overflow: hidden; padding: .85rem 0 1rem; }
+/* Standing still (reduced motion, or no script) every name is on show: the
+   list wraps inside the page's margins. Rolling, it is one long row that
+   runs edge to edge. */
+.ticker-track { list-style: none; margin: 0; padding: 0 1.25rem; }
+.ticker-track.is-rolling { display: inline-block; padding: 0; white-space: nowrap; }
+.ticker-track li { display: inline-block; margin-right: 1.5rem; font-family: var(--display); font-size: 1.9rem; line-height: 1.25; white-space: nowrap; }
+/* Between two names, a dot in one of the eight player colours. */
+.ticker-track li::before {
+  content: ""; display: inline-block; width: .4em; height: .4em; margin-right: 1.5rem;
+  border-radius: 50%; vertical-align: .14em;
+  background: #E8302A; box-shadow: 0 0 0 .15em var(--chalk);
+}
+.ticker-track li:nth-child(8n+2)::before { background: #1F5AE0; }
+.ticker-track li:nth-child(8n+3)::before { background: #F2A900; }
+.ticker-track li:nth-child(8n+4)::before { background: #18A058; }
+.ticker-track li:nth-child(8n+5)::before { background: #8B3DFF; }
+.ticker-track li:nth-child(8n+6)::before { background: #F26B1D; }
+.ticker-track li:nth-child(8n+7)::before { background: #F0469B; }
+.ticker-track li:nth-child(8n+8)::before { background: #0FA3B1; }
+/* home.js writes the list four times, so a quarter of its width is one lap. */
+.ticker-track.is-rolling { animation: roll 45s linear infinite; }
+@keyframes roll { to { transform: translateX(-25%); } }
+
+/* ------------------------------------------------- join and start */
+
+.play { padding: 3rem 0 4rem; }
+.door { border-radius: 1.6rem; padding: 1.6rem; margin-bottom: 1.25rem; }
+.door h2 { font-size: 2rem; }
+.door p { margin-top: .5rem; }
+.door-join { background: var(--sun); color: var(--ink); }
+.door-join label { display: block; margin: .5rem 0 .8rem; }
+.door-join .field {
+  font-family: var(--display); font-size: 2.6rem; line-height: 1;
+  letter-spacing: .25em; text-transform: uppercase; text-align: center;
+  padding: .7rem .4rem .8rem .65em;
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+.door-join .field::placeholder { color: rgba(14, 11, 51, .5); }
+.door-join .btn { display: block; width: 100%; margin-top: 1rem; }
+.door-join .form-error { margin-top: .9rem; }
+.door-host { background: var(--ink); }
+/* The three ways to play. */
+.ways { list-style: none; margin: 1.1rem 0 0; padding: 0; }
+.ways li { margin-top: .6rem; }
+.way {
+  display: block; width: 100%; border: 0; border-radius: 1rem;
+  padding: .9rem 1.1rem 1rem; background: rgba(255, 251, 242, .1); color: var(--chalk);
+  text-align: left; text-decoration: none; font-weight: 500; line-height: 1.35; cursor: pointer;
+}
+.way b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.15; color: var(--sun); margin-bottom: .2rem; }
+.way:hover { background: rgba(255, 251, 242, .17); }
+.way[disabled] { opacity: .5; cursor: default; }
+.door-host .form-error { background: var(--chalk); color: var(--ink); }
+
+/* ---------------------------------------------------- how it works */
+
+.steps { list-style: none; margin: 2.4rem 0 0; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; padding-bottom: 2.6rem; max-width: 34em; }
+.steps li:last-child { padding-bottom: 0; }
+/* Every step has a photo of the screen it talks about. */
+.step-pic { display: block; width: 100%; height: auto; border-radius: 1.2rem; margin-bottom: 1.3rem; background: var(--ink); }
+.step-say { position: relative; padding-left: 4.4rem; }
+.step-say::before {
+  content: counter(step);
+  position: absolute; left: 0; top: -.5rem;
+  font-family: var(--display); font-size: 4.6rem; line-height: 1; color: var(--blue);
+}
+.steps h3 { font-size: 1.55rem; }
+.steps p { margin-top: .45rem; font-weight: 500; }
+
+/* ------------------------------------------------ three ways to play */
+
+/* Three fields of colour, edge to edge. */
+.ways3 { list-style: none; margin: 2.2rem -1.25rem 0; padding: 0; }
+.ways3 li { padding-bottom: 2.5rem; }
+.ways3 img { display: block; width: 100%; height: auto; margin-bottom: 1.6rem; background: var(--ink); }
+.ways3 h3 { font-size: 2rem; padding: 0 1.25rem; }
+.ways3 p { margin-top: .6rem; padding: 0 1.25rem; font-weight: 500; max-width: 27em; }
+.w-screen { background: var(--violet); }
+.w-table { background: var(--green); }
+.w-hands { background: var(--orange); }
+
+/* -------------------------------------------------------- the games */
+
+.sub { font-size: 1.7rem; margin-top: 3rem; color: var(--sun); }
+.sub-lead { font-weight: 500; max-width: 34em; margin: .5rem 0 1.5rem; }
+/* Each game is introduced on its own colour, the way it floods the screen. */
+.gamelist { list-style: none; margin: 0 -1.25rem; padding: 0; }
+.gamelist li { padding: 1.6rem 1.25rem 1.8rem; }
+.gamelist h4 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 2.6rem; line-height: 1.02; }
+.gamelist p { margin-top: .5rem; max-width: 30em; }
+.gamelist .g-for { margin-top: .9rem; font-size: .95rem; font-weight: 700; opacity: .85; }
+.gamelist .g-snap { background: var(--sun); color: var(--ink); }
+.gamelist .g-splat { background: var(--green); }
+.gamelist .g-copy { background: var(--violet); }
+.gamelist .g-blackout { background: var(--night); }
+.gamelist .g-dash { background: var(--orange); }
+.gamelist .g-circuit { background: var(--teal); }
+.gamelist .g-chain { background: var(--plum); }
+.gamelist .g-standoff { background: var(--ink); }
+.gamelist .g-hangon { background: var(--red); }
+.gamelist .g-fuse { background: var(--ember); }
+.gamelist .g-turncoat { background: var(--berry); }
+.gamelist .g-crown { background: var(--gold); }
+.gamelist .g-sweep { background: var(--sky); }
+.gamelist .g-topple { background: var(--moss); }
+
+/* --------------------------------------------------- who it is for */
+
+.uses { list-style: none; margin: 2.2rem 0 0; padding: 0; }
+.uses li { padding-bottom: 1.9rem; max-width: 34em; }
+.uses h3 { font-size: 1.6rem; color: var(--blue); }
+.uses p { margin-top: .45rem; font-weight: 500; }
+
+/* ------------------------------------------- tokens and fair play */
+
+.tokens { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-gap: .9rem 1rem; }
+.tokens li { display: flex; align-items: center; font-weight: 700; line-height: 1.2; }
+.tokens .tok { font-size: 2.8rem; margin-right: .7rem; }
+.perks { list-style: none; margin: 3.2rem 0 0; padding: 0; }
+.perks li { padding-bottom: 1.8rem; max-width: 34em; }
+.perks h3 { font-size: 1.5rem; color: var(--sun); }
+.perks p { margin-top: .45rem; font-weight: 500; }
+
+/* ------------------------------------------ leaderboard, nickname */
+
+.split-side { margin-top: 3.5rem; }
+.split-side h2 { margin-bottom: 1.4rem; }
+.board-tabs { margin: 1.5rem 0 1.2rem; }
+.lb { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.lb th { text-align: right; font-weight: 600; opacity: .75; padding: 0 .6rem .6rem; font-size: .9rem; }
+.lb th:nth-child(2) { text-align: left; }
+.lb td { padding: .7rem .6rem; text-align: right; border-top: 2px solid var(--shade); }
+.lb td:first-child { width: 2.4rem; font-family: var(--display); text-align: center; }
+.lb td:nth-child(2) { text-align: left; font-weight: 700; max-width: 0; width: 60%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb td:last-child { font-family: var(--display); color: var(--sun); font-size: 1.15rem; }
+.lb .is-me td { background: var(--shade); }
+.lb-empty { padding: 1.4rem; background: var(--shade); border-radius: 1.2rem; max-width: 34em; }
+
+.me-card { background: var(--shade); border-radius: 1.6rem; padding: 1.6rem; max-width: 30rem; }
+.me-card .tok { font-size: 3.4rem; }
+.me-name { font-family: var(--display); font-size: 2rem; margin-top: .6rem; }
+.me-code { font-family: var(--display); font-size: 1.5rem; letter-spacing: .06em; color: var(--sun); margin: .3rem 0 .6rem; }
+.me-card .signup h2 { font-size: 1.8rem; }
+
+/* -------------------------------------------------------- questions */
+
+.faq { margin-top: 2.2rem; max-width: 46rem; }
+/* A rule above every question and one under the last. */
+.faq details { border-top: 3px solid var(--ink); }
+.faq details:last-child { border-bottom: 3px solid var(--ink); }
+.faq summary { position: relative; display: block; padding: 1.05rem 3rem 1.15rem 0; cursor: pointer; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary:focus { outline: 3px solid var(--ink); outline-offset: 3px; }
+.faq summary:focus:not(:focus-visible) { outline: none; }
+.faq summary h3 { display: inline; font-size: 1.35rem; line-height: 1.2; }
+.faq summary::after {
+  content: "+"; position: absolute; right: .2rem; top: .62rem;
+  font-family: var(--display); font-size: 2rem; line-height: 1; color: var(--blue);
+}
+.faq details[open] summary::after { content: "\2212"; }
+.faq details p { padding-bottom: 1.4rem; font-weight: 500; max-width: 36em; }
+
+/* -------------------------------------------------- the last word */
+
+.last-call { padding: 4rem 0 4.5rem; }
+.last-call h2 { font-size: 4.2rem; }
+.last-go { margin-top: 1.8rem; }
+
+.foot { background: var(--ink); padding: 3rem 0 3.5rem; }
+.foot-mark { font-family: var(--display); font-size: 2.2rem; line-height: 1; color: var(--sun); }
+.foot-say { margin-top: .7rem; font-weight: 500; opacity: .8; max-width: 30em; }
+.foot-links { margin-top: 1.5rem; }
+.foot-links a { display: inline-block; margin: 0 1.4rem .6rem 0; font-weight: 700; }
+
+/* --------------------------------------------------- on the scroll */
+
+/* home.js puts .can-move on <html> when it can tell that a block has come
+   on screen and the visitor hasn't asked for less motion. Without it
+   nothing here applies and nothing is hidden. */
+.can-move .rise { opacity: 0; transform: translateY(2.4rem) rotate(var(--tilt, 0deg)) scale(.95); }
+.can-move .rise.is-in {
+  opacity: 1; transform: none;
+  transition: opacity .45s ease-out, transform .75s cubic-bezier(.16, 1, .3, 1);
+  transition-delay: var(--wait, 0s);
+}
+/* The photos of the three setups settle into their frames. */
+.can-move .ways3 li { overflow: hidden; }
+.can-move .ways3 .rise img { transform: scale(1.16); }
+.can-move .ways3 .rise.is-in img { transform: none; transition: transform 1.5s cubic-bezier(.16, 1, .3, 1); transition-delay: var(--wait, 0s); }
+/* The eight tokens roll in one after the other. */
+.can-move .tokens .rise .tok { transform: scale(0) rotate(-120deg); }
+.can-move .tokens .rise.is-in .tok { transform: none; transition: transform .7s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(var(--wait, 0s) + .12s); }
+@media print {
+  .can-move .rise, .can-move .rise img, .can-move .rise .tok { opacity: 1; transform: none; }
+}
+
+/* ---------------------------------------------------- wider screens */
+
+@media (min-width: 28rem) {
+  .demo .pads { width: 23rem; height: 23rem; --tok: 5rem; }
+}
+
+@media (min-width: 46rem) {
+  .nav-lang a { box-shadow: none; }
+  .nav-lang a[aria-current] { display: inline-block; background: var(--chalk); color: var(--ink); }
+  .wordmark { font-size: 10rem; }
+  .band { padding: 5rem 0 5.5rem; }
+  .band h2 { font-size: 3.1rem; }
+  .play { padding: 4rem 0 5rem; }
+  .doors { display: flex; align-items: flex-start; }
+  .door { flex: 1; padding: 2.2rem; margin-bottom: 0; }
+  .door-join { margin-right: 1.5rem; }
+  .ticker-track li { font-size: 2.3rem; }
+  .gamelist { display: grid; grid-template-columns: 1fr 1fr; margin: 0; border-radius: 1.6rem; overflow: hidden; }
+  .gamelist li { padding: 1.9rem 2.2rem 2.1rem; }
+  .uses, .perks { display: grid; grid-template-columns: 1fr 1fr; grid-gap: 0 3rem; }
+  .last-call h2 { font-size: 7rem; }
+}
+
+@media (min-width: 56rem) {
+  .nav nav { display: block; }
+  .steps { display: flex; }
+  .steps li { flex: 1; min-width: 0; padding: 0 2.2rem 0 0; }
+  .steps li:last-child { padding-right: 0; }
+  .ways3 { display: flex; margin: 2.6rem 0 0; border-radius: 1.6rem; overflow: hidden; }
+  .ways3 li { flex: 1; min-width: 0; padding-bottom: 3rem; }
+  .ways3 h3, .ways3 p { padding: 0 2rem; }
+  .tokens { grid-template-columns: 1fr 1fr 1fr 1fr; }
+  .split { display: flex; align-items: flex-start; }
+  .split-main { flex: 1.5; min-width: 0; padding-right: 4rem; }
+  .split-side { flex: 1; min-width: 0; margin-top: 0; }
+}
+
+/* From here the board sits beside the pitch. */
+@media (min-width: 56rem) {
+  .hero { padding: 3.5rem 0 4.5rem; }
+  .hero-in { display: flex; align-items: center; }
+  .hero-copy { flex: 1; min-width: 0; padding-right: 3rem; }
+  .wordmark { font-size: 7rem; margin-top: 0; }
+  .hero-line { font-size: 2.2rem; }
+  .demo { flex: none; margin-top: 0; }
+}
+
+@media (min-width: 66rem) {
+  .wordmark { font-size: 8.6rem; }
+  .hero-line { font-size: 2.5rem; }
+  .demo .pads { width: 25rem; height: 25rem; --tok: 5.6rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wordmark span, .ticker-track.is-rolling { animation: none; }
+  .demo { transform: none; }
+}

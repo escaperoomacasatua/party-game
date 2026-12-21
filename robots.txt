@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://escaperoomacasatua.github.io/party-game/sitemap.xml

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rumpus: free party game for phones. No app, up to 8 players</title>
+  <meta name="description" content="Rumpus is a free party game for 2 to 8 players. Fourteen fast mini-games on a big screen, on phones laid on a table, or on your own phone. No app to install.">
+  <meta name="theme-color" content="#0E0B33">
+  <!-- The deploy workflow replaces https://escaperoomacasatua.github.io/party-game with the site's public address. -->
+  <link rel="canonical" href="https://escaperoomacasatua.github.io/party-game/">
+  <link rel="alternate" hreflang="en" href="https://escaperoomacasatua.github.io/party-game/">
+  <link rel="alternate" hreflang="it" href="https://escaperoomacasatua.github.io/party-game/it/">
+  <link rel="alternate" hreflang="x-default" href="https://escaperoomacasatua.github.io/party-game/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:site_name" content="Rumpus">
+  <meta property="og:title" content="Rumpus: the party game for a room full of phones">
+  <meta property="og:description" content="Fourteen fast mini-games for 2 to 8 players. Play around a big screen, on phones laid on a table, or each on your own phone. Free, and nothing to install.">
+  <meta property="og:url" content="https://escaperoomacasatua.github.io/party-game/">
+  <meta property="og:image" content="https://escaperoomacasatua.github.io/party-game/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Rumpus, the party game for a room full of phones, with the eight player tokens">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- lang-guess -->
+  <script>
+    // Someone who chose Italian before, or who has made no choice and whose
+    // browser is set to Italian, goes to the Italian page. Choosing English
+    // in the bar is remembered and keeps them here.
+    (function () {
+      try {
+        var kept = localStorage.getItem("rumpus.lang");
+        if (kept === "it" || (!kept && /^it\b/i.test(navigator.language || ""))) location.replace("it/" + location.hash);
+      } catch (e) { /* private mode: stay here */ }
+    })();
+  </script>
+  <!-- /lang-guess -->
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Rumpus",
+    "url": "https://escaperoomacasatua.github.io/party-game/",
+    "image": "https://escaperoomacasatua.github.io/party-game/og.png",
+    "description": "A free browser party game for 2 to 8 players. Fourteen fast mini-games played on a big screen, on phones laid on a table, or each on your own phone.",
+    "genre": ["Party game", "Reaction game", "Memory game"],
+    "playMode": ["MultiPlayer", "CoOp"],
+    "numberOfPlayers": { "@type": "QuantitativeValue", "minValue": 1, "maxValue": 8 },
+    "gamePlatform": ["Web browser", "Smartphone", "Smart TV"],
+    "applicationCategory": "Game",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      { "@type": "Question", "name": "Do we need to install an app?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Rumpus runs in the web browser on phones, tablets, laptops and TVs. Players scan a QR code or type a four-letter room code and they're in." } },
+      { "@type": "Question", "name": "How many people can play?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Up to 8 in a room. Most games need at least two players. Splat, Sweep and the four big-screen games can also be tried alone." } },
+      { "@type": "Question", "name": "Is Rumpus free?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Every game and every setup is free to play." } },
+      { "@type": "Question", "name": "Do we need a TV?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. A big screen is one of three setups. Without one, lay the phones flat on a table so that together they become the board, or let everyone play on the phone in their hand." } },
+      { "@type": "Question", "name": "Can we play when we're not in the same room?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Yes. Start a room with \"Each on your own phone\" and send your friends the four letters. Everyone sees the whole board on their own screen, so it works side by side or in different cities." } },
+      { "@type": "Question", "name": "Do players need an account?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Only a nickname. Email is optional. You get a recovery code that lets you use the same nickname on another device." } },
+      { "@type": "Question", "name": "How long does a match take?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Most games last a minute or two. A mix of three or five adds the scores up over several games and still fits in a short break." } },
+      { "@type": "Question", "name": "What if the TV's browser is too old?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Plug a laptop into the TV, or cast a browser tab to it. Any screen that can open a web page can be the big screen." } },
+      { "@type": "Question", "name": "How does the leaderboard work?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Every match with at least two players counts. Wins, matches and points are added up under each nickname, and you can see the table for this week or for all time." } }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="nav-mark" href="#">Rumpus</a>
+      <nav aria-label="On this page">
+        <a href="#how">How it works</a>
+        <a href="#ways">Ways to play</a>
+        <a href="#games">Games</a>
+        <a href="#board">Leaderboard</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <p class="nav-lang"><a href="./" lang="en" hreflang="en" title="English" aria-current="true">EN</a><a href="it/" lang="it" hreflang="it" title="Italiano">IT</a></p>
+      <a class="btn nav-go" href="#play">Play now</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-in">
+        <div class="hero-copy">
+          <h1 aria-label="Rumpus: the party game for a room full of phones">
+            <span class="wordmark"><span>R</span><span>u</span><span>m</span><span>p</span><span>u</span><span>s</span></span>
+            <span class="hero-line">The party game for a room full of phones</span>
+          </h1>
+          <p class="hero-pitch">Fourteen fast mini-games for 2 to 8 players. Gather round a big screen, lay the phones on a table, or play each on your own phone. It runs in the browser, so there's nothing to install.</p>
+          <p class="hero-go">
+            <a class="btn" href="#play">Start a room</a>
+            <a class="btn btn-quiet" href="#join" data-focus-code>Join with a code</a>
+          </p>
+          <ul class="hero-facts">
+            <li>Free</li>
+            <li>No app to install</li>
+            <li>2 to 8 players</li>
+            <li>14 games</li>
+          </ul>
+        </div>
+        <div class="demo" id="demo">
+          <p class="demo-say">Try it. You're the <span id="demo-me"></span> purple star: tap it when it shows up.</p>
+          <div class="pads pads-3" id="demo-pads"></div>
+          <p class="demo-score">Your score <b id="demo-score">0</b></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <ul class="ticker-track" id="ticker">
+        <li>Splat</li><li>Circuit</li><li>Chain</li><li>Standoff</li><li>Hang On</li><li>Fuse</li><li>Turncoat</li><li>Crown</li><li>Sweep</li><li>Topple</li><li>Snap</li><li>Copycat</li><li>Blackout</li><li>Dash</li>
+      </ul>
+    </div>
+
+    <section class="band play" id="play" aria-label="Play now">
+      <div class="wrap doors">
+        <form class="door door-join" id="join" novalidate>
+          <h2>Join a room</h2>
+          <label for="code">Type the room's four letters.</label>
+          <input class="field" id="code" name="code" maxlength="4" placeholder="ABCD" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="join-error">
+          <p class="form-error" id="join-error" role="alert" hidden></p>
+          <button class="btn btn-ink" type="submit">Join the room</button>
+        </form>
+        <div class="door door-host">
+          <h2>Start a room</h2>
+          <p>There are three ways to play. Pick the one that fits where you are.</p>
+          <ul class="ways">
+            <li><a class="way" href="host.html"><b>Big screen</b>Open this page on a TV or laptop that everyone can see. It shows the game, and the phones are the controllers.</a></li>
+            <li><button class="way" type="button" data-setup="table"><b>Phones on the table</b>No screen. Lay the phones flat on a table: together they are the board, and everyone reaches in.</button></li>
+            <li><button class="way" type="button" data-setup="hands"><b>Each on your own phone</b>No screen. Everyone plays on the phone in their hand, side by side or far apart.</button></li>
+          </ul>
+          <p class="form-error" id="host-error" role="alert" hidden></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-chalk" id="how">
+      <div class="wrap">
+        <h2>How to play Rumpus</h2>
+        <p class="lead">From "who's got a phone?" to the first game in about a minute. Nobody downloads anything and there are no rules to read out.</p>
+        <ol class="steps">
+          <li>
+            <img class="step-pic" src="media/rumpus-home-page-on-laptop.jpg" srcset="media/rumpus-home-page-on-laptop-720.jpg 720w, media/rumpus-home-page-on-laptop.jpg 1280w" sizes="(min-width: 56rem) 22rem, 92vw" width="1280" height="960" loading="lazy" decoding="async" alt="The Rumpus home page open on a laptop on a living-room coffee table, with two friends on the sofa holding their phones">
+            <div class="step-say">
+              <h3>Start a room</h3>
+              <p>Open Rumpus on a TV or laptop, or straight from a phone. The room gets a four-letter code and a QR code.</p>
+            </div>
+          </li>
+          <li>
+            <img class="step-pic" src="media/rumpus-joined-on-phone.jpg" srcset="media/rumpus-joined-on-phone-720.jpg 720w, media/rumpus-joined-on-phone.jpg 1280w" sizes="(min-width: 56rem) 22rem, 92vw" width="1280" height="960" loading="lazy" decoding="async" alt="A hand holding a phone that says You're in, Mara, with her red circle token, while the TV behind shows the room's QR code and four-letter code">
+            <div class="step-say">
+              <h3>Everyone joins with their phone</h3>
+              <p>Scan the QR code or type the four letters, then pick a nickname. You get a token, a colour and a shape that are yours for the match. Up to 8 players fit in a room.</p>
+            </div>
+          </li>
+          <li>
+            <img class="step-pic" src="media/rumpus-game-on-living-room-tv.jpg" srcset="media/rumpus-game-on-living-room-tv-720.jpg 720w, media/rumpus-game-on-living-room-tv.jpg 1280w" sizes="(min-width: 56rem) 22rem, 92vw" width="1280" height="960" loading="lazy" decoding="async" alt="Four friends on a sofa playing Splat on their phones while the living-room TV shows the board and the live scores">
+            <div class="step-say">
+              <h3>Pick one game or a mix</h3>
+              <p>Play a single game, or three or five back to back, drawn at random. The scores add up and the winner goes on the leaderboard.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band band-ink" id="ways">
+      <div class="wrap">
+        <h2>Three ways to set up the room</h2>
+        <p class="lead">A living room with a TV, a pub table with no screen in sight, or friends in three different cities. Whoever starts the room picks the setup that fits.</p>
+        <ul class="ways3">
+          <li class="w-screen">
+            <img src="media/rumpus-lobby-on-bar-tv.jpg" srcset="media/rumpus-lobby-on-bar-tv-720.jpg 720w, media/rumpus-lobby-on-bar-tv.jpg 1280w" sizes="(min-width: 56rem) 23rem, 100vw" width="1280" height="960" loading="lazy" decoding="async" alt="A pub TV showing the Rumpus lobby with its QR code and room code, while a group of friends scan it with their phones">
+            <h3>Big screen</h3>
+            <p>Open Rumpus on a TV, laptop or tablet that everyone can see. The screen shows the board and the scores, and every phone becomes a controller. All fourteen games work here, including the four made for a big screen.</p>
+          </li>
+          <li class="w-table">
+            <img src="media/rumpus-phones-on-table.jpg" srcset="media/rumpus-phones-on-table-720.jpg 720w, media/rumpus-phones-on-table.jpg 1280w" sizes="(min-width: 56rem) 23rem, 100vw" width="1280" height="960" loading="lazy" decoding="async" alt="Four phones lying flat on a pub table as one Rumpus board, with four hands reaching in to tap the coloured pads">
+            <h3>Phones on the table</h3>
+            <p>No screen needed. Lay the phones flat and together they become the board: each phone is two big pads, and everyone reaches in to tap their own token wherever it turns up. Tap someone else's and they get the points.</p>
+          </li>
+          <li class="w-hands">
+            <img src="media/rumpus-game-on-phone-in-hand.jpg" srcset="media/rumpus-game-on-phone-in-hand-720.jpg 720w, media/rumpus-game-on-phone-in-hand.jpg 1280w" sizes="(min-width: 56rem) 23rem, 100vw" width="1280" height="960" loading="lazy" decoding="async" alt="A hand holding a phone that shows the Rumpus board with five tokens, with two friends playing on their own phones in a bar">
+            <h3>Each on your own phone</h3>
+            <p>Everyone sees the whole board on the phone in their hand. Play on the sofa, on a train, or with friends in another city: send them the four letters and they're in.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="games">
+      <div class="wrap">
+        <h2>Fourteen party games in one room</h2>
+        <p class="lead">Reaction, memory, timing, attention, and one game where the whole room is a single team. Each one is explained in a sentence and over before anyone gets bored.</p>
+
+        <h3 class="sub">Ten that work in every setup</h3>
+        <p class="sub-lead">Played on a board of pads. On a table you tap your token wherever it turns up; with a big screen your phone is a blank copy of the board.</p>
+        <ul class="gamelist">
+          <li class="g-splat"><h4>Splat</h4><p><b>Speed.</b> Your token pops up somewhere on the board and you have a moment to hit it. It shows up for less and less time. Forty seconds of pure reflexes, and the right first game for a new group.</p><p class="g-for">1 to 8 players</p></li>
+          <li class="g-circuit"><h4>Circuit</h4><p><b>Co-op.</b> The one game nobody loses alone. Every token appears at once, and the circuit only closes when all of them are held at the same moment. One team, one score, a lot of shouting.</p><p class="g-for">2 to 8 players</p></li>
+          <li class="g-chain"><h4>Chain</h4><p><b>Memory.</b> Take turns: press the whole chain of pads from the start, then add one for the next player. The chain grows until somebody slips, and one slip puts you out.</p><p class="g-for">2 to 8 players</p></li>
+          <li class="g-standoff"><h4>Standoff</h4><p><b>Head to head.</b> You and one rival, hands off. After a pause nobody can predict, both tokens appear, and the first to hit their own takes the round.</p><p class="g-for">2 to 8 players</p></li>
+          <li class="g-hangon"><h4>Hang On</h4><p><b>Last one standing.</b> Keep a finger on your token. When the tokens jump you have to catch yours again, with less time on every jump. Miss it and you're out.</p><p class="g-for">2 to 8 players</p></li>
+          <li class="g-fuse"><h4>Fuse</h4><p><b>Hot potato.</b> One token is fizzing. If it's yours, tap it to pass it on. Whoever is holding it when it pops scores nothing.</p><p class="g-for">2 to 8 players</p></li>
+          <li class="g-turncoat"><h4>Turncoat</h4><p><b>Attention.</b> The colours are lying. Every token wears somebody else's colour, so you follow your shape instead. Harder than it sounds once the room starts shouting.</p><p class="g-for">2 to 8 players</p></li>
+          <li class="g-crown"><h4>Crown</h4><p><b>Knockout.</b> A tournament of quick-draw duels, one pair at a time while everyone else watches. Lose once and you're out. One player takes the crown.</p><p class="g-for">2 to 8 players</p></li>
+          <li class="g-sweep"><h4>Sweep</h4><p><b>Solo.</b> One at a time, the whole board is yours. It lights up in your colour and the clock runs until you've cleared every pad. Everyone gets a turn.</p><p class="g-for">1 to 8 players</p></li>
+          <li class="g-topple"><h4>Topple</h4><p><b>Attack and defend.</b> Your tower scores for as long as it stands. Keep a finger on it to guard it, or let go and knock down one that's been left alone. Towers move, so nobody gets comfortable.</p><p class="g-for">2 to 8 players</p></li>
+        </ul>
+
+        <h3 class="sub">Four more for the big screen</h3>
+        <p class="sub-lead">These need a screen everyone can read: a flash, a run of arrows, a clock, a race track.</p>
+        <ul class="gamelist">
+          <li class="g-snap"><h4>Snap</h4><p><b>Reaction.</b> The screen turns yellow without warning and the first to tap wins the round. Tap early, or fall for a fake-out, and it costs you points.</p><p class="g-for">1 to 8 players</p></li>
+          <li class="g-copy"><h4>Copycat</h4><p><b>Memory.</b> A run of arrows flashes by, then disappears. Repeat it on your phone from memory. It gets longer every round.</p><p class="g-for">1 to 8 players</p></li>
+          <li class="g-blackout"><h4>Blackout</h4><p><b>Timing.</b> A stopwatch starts, then the screen goes dark. Count in your head and stop it as close to the target as you dare.</p><p class="g-for">1 to 8 players</p></li>
+          <li class="g-dash"><h4>Dash</h4><p><b>Race.</b> Two thumbs, left and right, as fast as they go. Every token runs its own lane on the big screen and the first over the line takes it.</p><p class="g-for">1 to 8 players</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band-chalk" id="for">
+      <div class="wrap">
+        <h2>Made for game nights, icebreakers and friends far apart</h2>
+        <ul class="uses">
+          <li>
+            <h3>House parties</h3>
+            <p>Nobody has to download an app or sit through the rules. Put the room code on the TV and people join between drinks, play a round, and hand the next one to whoever just walked in.</p>
+          </li>
+          <li>
+            <h3>Family game night</h3>
+            <p>Every game fits in one sentence and most are over in a minute or two, so kids and grandparents can play the same round. Tokens have a shape as well as a colour, which keeps the board readable for everyone.</p>
+          </li>
+          <li>
+            <h3>Team building and icebreakers</h3>
+            <p>Circuit puts a new team on the same side within a minute of meeting. For a remote team, drop the four letters in the meeting chat and everyone plays on their own phone.</p>
+          </li>
+          <li>
+            <h3>Long-distance friends</h3>
+            <p>Start a room with each player on their own phone and send the code. Everyone sees the whole board, and the server evens out slow connections so the friend on hotel Wi-Fi still has a chance.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band band-ink" id="fair">
+      <div class="wrap">
+        <h2>Fair, fast and nothing to install</h2>
+        <p class="lead">Every player gets one of eight tokens. Each has its own colour and its own shape, so colour is never the only clue.</p>
+        <ul class="tokens">
+          <li data-tok="0">Red circle</li>
+          <li data-tok="1">Blue square</li>
+          <li data-tok="2">Yellow triangle</li>
+          <li data-tok="3">Green diamond</li>
+          <li data-tok="4">Purple star</li>
+          <li data-tok="5">Orange hexagon</li>
+          <li data-tok="6">Pink heart</li>
+          <li data-tok="7">Teal plus</li>
+        </ul>
+        <ul class="perks">
+          <li>
+            <h3>Runs in the browser</h3>
+            <p>Phones, tablets, laptops and TVs all open the same web page. Scan the QR code and you're in the lobby.</p>
+          </li>
+          <li>
+            <h3>Fair on slow Wi-Fi</h3>
+            <p>The server measures each phone's network delay and takes it off the reaction times, so nobody loses a round to their connection.</p>
+          </li>
+          <li>
+            <h3>Scores nobody can fake</h3>
+            <p>The rules and the points live on the server. The screens only draw what it tells them, so a phone can't award itself anything.</p>
+          </li>
+          <li>
+            <h3>A nickname that stays yours</h3>
+            <p>Pick a nickname once and it goes on the leaderboard. A recovery code moves it to another device. Email is optional.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="band" id="board">
+      <div class="wrap split">
+        <div class="split-main">
+          <h2>Leaderboard</h2>
+          <p class="lead">Every match with at least two players counts. Win one and your nickname climbs the table.</p>
+          <div class="seg board-tabs" role="group" aria-label="Leaderboard period">
+            <button data-period="week" class="is-on">This week</button><button data-period="all">All time</button>
+          </div>
+          <div id="board-body"><p class="lb-empty">Loading the leaderboard</p></div>
+        </div>
+        <div class="split-side" id="me">
+          <h2>Your nickname</h2>
+          <div class="me-card" id="me-card"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-chalk" id="faq">
+      <div class="wrap">
+        <h2>Questions people ask before the first game</h2>
+        <div class="faq">
+          <details>
+            <summary><h3>Do we need to install an app?</h3></summary>
+            <p>No. Rumpus runs in the web browser on phones, tablets, laptops and TVs. Players scan a QR code or type a four-letter room code and they're in.</p>
+          </details>
+          <details>
+            <summary><h3>How many people can play?</h3></summary>
+            <p>Up to 8 in a room. Most games need at least two players. Splat, Sweep and the four big-screen games can also be tried alone.</p>
+          </details>
+          <details>
+            <summary><h3>Is Rumpus free?</h3></summary>
+            <p>Yes. Every game and every setup is free to play.</p>
+          </details>
+          <details>
+            <summary><h3>Do we need a TV?</h3></summary>
+            <p>No. A big screen is one of three setups. Without one, lay the phones flat on a table so that together they become the board, or let everyone play on the phone in their hand.</p>
+          </details>
+          <details>
+            <summary><h3>Can we play when we're not in the same room?</h3></summary>
+            <p>Yes. Start a room with "Each on your own phone" and send your friends the four letters. Everyone sees the whole board on their own screen, so it works side by side or in different cities.</p>
+          </details>
+          <details>
+            <summary><h3>Do players need an account?</h3></summary>
+            <p>Only a nickname. Email is optional. You get a recovery code that lets you use the same nickname on another device.</p>
+          </details>
+          <details>
+            <summary><h3>How long does a match take?</h3></summary>
+            <p>Most games last a minute or two. A mix of three or five adds the scores up over several games and still fits in a short break.</p>
+          </details>
+          <details>
+            <summary><h3>What if the TV's browser is too old?</h3></summary>
+            <p>Plug a laptop into the TV, or cast a browser tab to it. Any screen that can open a web page can be the big screen.</p>
+          </details>
+          <details>
+            <summary><h3>How does the leaderboard work?</h3></summary>
+            <p>Every match with at least two players counts. Wins, matches and points are added up under each nickname, and you can see the table for this week or for all time.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-sun last-call">
+      <div class="wrap">
+        <h2>Phones out.</h2>
+        <p class="lead">A room takes a few seconds to start, and the first game takes forty.</p>
+        <p class="last-go"><a class="btn btn-ink" href="#play">Start a room</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p class="foot-mark">Rumpus</p>
+      <p class="foot-say">A free party game for a room full of phones. It runs in the browser: nothing to install on the phones or the TV.</p>
+      <p class="foot-say">The photos on this page are illustrations made with AI, built around screenshots of the real game.</p>
+      <p class="foot-links">
+        <a href="#how">How it works</a>
+        <a href="#ways">Ways to play</a>
+        <a href="#games">Games</a>
+        <a href="#board">Leaderboard</a>
+        <a href="#faq">Questions</a>
+        <a href="host.html">Open a big screen</a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

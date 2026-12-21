@@ -1,0 +1,527 @@
+/* Rumpus
+   One stylesheet for the big screen and the phone. The home page loads
+   it too, for the shared pieces, and adds home.css.
+   Kept to CSS that older smart-TV browsers understand: no flex gap,
+   no clamp(), no aspect-ratio, no inset.
+
+   The look: flat fields of colour that flood the whole screen and change
+   with every mini-game, heavy rounded lettering, and chalk-white player
+   tokens that stay readable on any of the floods. */
+
+:root {
+  --blue: #2433D6;     /* home, lobby and scores */
+  --ink: #0E0B33;      /* text on light fields, shadows, Snap while waiting */
+  --chalk: #FFFBF2;    /* text on colour, tokens, panels */
+  --sun: #FFD23F;      /* the one action colour; also Snap's GO */
+  --green: #0A7A5B;    /* Splat */
+  --violet: #6B2BD9;   /* Copycat */
+  --dusk: #1B1F6B;     /* Blackout, clock visible */
+  --night: #05041A;    /* Blackout, clock dark */
+  --orange: #C2410C;   /* Dash */
+  --pink: #F0469B;     /* Snap's fake-out, and anything that goes wrong on a pad */
+  --teal: #0B6E7A;     /* Circuit */
+  --plum: #7A1F6B;     /* Chain */
+  --red: #B3261E;      /* Hang On */
+  --ember: #3B1D0E;    /* Fuse */
+  --berry: #9C1F63;    /* Turncoat */
+  --gold: #8A6100;     /* Crown */
+  --sky: #0B5FA5;      /* Sweep */
+  --moss: #4D6B0F;     /* Topple */
+  --shade: rgba(14, 11, 51, .32);
+  --display: "Bagel Fat One", "Arial Rounded MT Bold", "Arial Black", Impact, sans-serif;
+  --text: "Figtree", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--blue);
+  color: var(--chalk);
+  font: 600 1rem/1.45 var(--text);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color .3s ease;
+}
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.02; margin: 0; }
+p { margin: 0; }
+button, input, select { font: inherit; color: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+
+button:focus, a:focus, input:focus, select:focus { outline: 3px solid var(--chalk); outline-offset: 3px; }
+button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
+
+/* The colour floods. Phones and the big screen share them. */
+body[data-flood="snap"] { background: var(--ink); }
+body[data-flood="snap-go"] { background: var(--sun); color: var(--ink); transition: none; }
+body[data-flood="snap-fake"] { background: var(--pink); transition: none; }
+body[data-flood="splat"] { background: var(--green); }
+body[data-flood="copy"] { background: var(--violet); }
+body[data-flood="blackout"] { background: var(--dusk); }
+body[data-flood="blackout-dark"] { background: var(--night); transition-duration: .8s; }
+body[data-flood="dash"] { background: var(--orange); }
+body[data-flood="circuit"] { background: var(--teal); }
+body[data-flood="chain"] { background: var(--plum); }
+body[data-flood="standoff"] { background: var(--ink); }
+body[data-flood="hangon"] { background: var(--red); }
+body[data-flood="fuse"] { background: var(--ember); }
+body[data-flood="turncoat"] { background: var(--berry); }
+body[data-flood="crown"] { background: var(--gold); }
+body[data-flood="sweep"] { background: var(--sky); }
+body[data-flood="topple"] { background: var(--moss); }
+/* A phone lying on the table is nothing but its two pads. */
+body[data-flood="table"] { background: var(--ink); }
+
+/* ----------------------------------------------------------- pieces */
+
+.btn {
+  display: inline-block;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--ink);
+  font-family: var(--display);
+  font-size: 1.3em;
+  line-height: 1;
+  padding: .72em 1.4em .78em;
+  box-shadow: 0 .26em 0 var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  text-align: center;
+  transition: transform .06s, box-shadow .06s;
+}
+.btn:active { transform: translateY(.18em); box-shadow: 0 .08em 0 var(--ink); }
+.btn[disabled] { opacity: .45; cursor: default; }
+
+.link {
+  background: none; border: 0; padding: .5em 0;
+  text-decoration: underline; text-underline-offset: .2em;
+  cursor: pointer; font-weight: 600;
+}
+
+/* A player token: a chalk disc carrying a coloured shape. Sized by font-size. */
+.tok {
+  display: inline-block; flex: none;
+  width: 1em; height: 1em;
+  border-radius: 50%;
+  background: var(--chalk);
+  box-shadow: 0 0 0 .05em var(--ink);
+  vertical-align: middle;
+}
+.tok svg { display: block; width: 100%; height: 100%; }
+
+/* Two-way switch. */
+.seg { display: inline-block; background: var(--shade); border-radius: 999px; padding: .25em; white-space: nowrap; }
+.seg button {
+  border: 0; background: none; border-radius: 999px;
+  padding: .55em 1.1em; font-weight: 700; cursor: pointer;
+}
+.seg button.is-on { background: var(--chalk); color: var(--ink); }
+
+/* A bar that empties as time runs out. */
+.timebar { height: .9rem; background: var(--shade); border-radius: 999px; overflow: hidden; }
+.timebar i { display: block; height: 100%; width: 100%; background: var(--chalk); border-radius: 999px; }
+
+/* Results table used on every scoreboard. */
+.rows { list-style: none; margin: 0; padding: 0; }
+.rows li {
+  display: flex; align-items: center;
+  height: var(--row, 3.3em); margin-bottom: calc(var(--row, 3.3em) * .12); padding: 0 1.4em 0 .5em;
+  background: var(--shade); border-radius: 999px;
+  white-space: nowrap;
+}
+.rows .place { width: 2.2em; text-align: center; font-family: var(--display); font-size: 1.15em; flex: none; }
+.rows .tok { font-size: calc(var(--row, 3.3em) * .73); margin-right: .35em; }
+.rows .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+.rows .detail { margin: 0 1.4em; opacity: .85; }
+.rows .pts { font-family: var(--display); font-size: 1.2em; min-width: 3.4em; text-align: right; color: var(--sun); }
+
+/* Pads: the squares of the board in the pad games. The same piece is a
+   square on the big screen, a square on a phone, and half of a phone lying
+   on the table. Pads sit in an ink well so every player colour stands out
+   whatever colour the game floods the screen with. */
+.pads { display: grid; grid-gap: .7rem; padding: .8rem; background: var(--ink); border-radius: 2rem; }
+.pads-3 { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; }
+.pads-4 { grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr 1fr; }
+.pads.is-over { opacity: .45; }
+.pad {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-width: 0; min-height: 0; margin: 0; padding: 0; border: 0;
+  border-radius: 1.2rem; background: rgba(255, 251, 242, .1); color: inherit;
+  overflow: hidden; cursor: pointer;
+  touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+}
+/* The token grows in from half size, never from nothing: if a browser
+   stalls the animation, the token is still there to be seen. */
+.pad .tok { font-size: var(--tok, 4.6rem); pointer-events: none; animation: pad-pop .16s cubic-bezier(.16, 1, .3, 1); }
+/* A token to hit floods its pad with the player's colour. */
+.pad[data-k="tok"], .pad[data-k="fuse"] { background: var(--pc); }
+/* A token to hold: a ring until a finger is on it, then it fills. */
+.pad[data-k="hold"], .pad[data-k="tower"] { box-shadow: inset 0 0 0 .45rem var(--pc); }
+.pad.is-held { background: var(--pc); box-shadow: inset 0 0 0 .45rem var(--chalk); }
+.pad[data-k="arm"] .tok { opacity: .6; transform: scale(.72); animation: none; }
+.pad[data-k="down"] .tok { opacity: .35; transform: rotate(90deg) scale(.8); animation: none; }
+.pad[data-k="fuse"] { box-shadow: inset 0 0 0 .45rem var(--sun); }
+.pad[data-k="fuse"] .tok { animation: fizz .32s ease-in-out infinite alternate; }
+/* A blank pad on a controller answers the finger straight away. */
+.pad.is-down:not([data-k]) { background: rgba(255, 251, 242, .32); }
+.pad.is-ok { background: var(--sun); }
+.pad.is-bad { background: #000; }
+.pad.fx-hit, .pad.fx-note, .pad.fx-ok { animation: fx-flash .5s ease-out; }
+.pad.fx-miss { --fc: #000; animation: fx-flash .35s ease-out; }
+.pad.fx-boom { --fc: var(--pink); animation: fx-flash .65s ease-out, shake .4s linear; }
+
+/* Forms: signup and join. */
+.signup label { display: block; margin: 1.1rem 0 .35rem; }
+.signup input, .field {
+  display: block; width: 100%;
+  border: 0; border-radius: .8rem;
+  padding: .85rem 1rem;
+  background: var(--chalk); color: var(--ink);
+  font-weight: 700; font-size: 1.15rem;
+}
+.signup .btn { display: block; width: 100%; margin-top: 1.5rem; }
+.signup .link { display: block; margin: .9rem auto 0; }
+.soft { opacity: .75; font-weight: 500; }
+.form-error {
+  margin-top: 1rem; padding: .65rem .9rem;
+  background: var(--ink); color: var(--chalk); border-radius: .7rem;
+}
+
+/* ======================================================== big screen */
+
+/* Everything on the big screen is sized in rem, and one rem follows the
+   screen, so the layout is identical on a 720p TV and a 4K one. The stage
+   is always at least 80rem wide and 45rem tall (a 16:9 frame). */
+html.tv { font-size: 1.2375vw; }
+@media (min-aspect-ratio: 16/9) { html.tv { font-size: 2.2vh; } }
+.tv body { height: 100vh; overflow: hidden; }
+
+#top {
+  position: absolute; top: 0; left: 0; right: 0; height: 5rem;
+  display: flex; align-items: center; padding: 0 2.5rem;
+}
+.top-mark { font-family: var(--display); font-size: 2rem; text-decoration: none; flex: none; }
+#top-mid { flex: 1; padding-left: 2.5rem; font-size: 1.5rem; font-weight: 700; white-space: nowrap; }
+#top-actions { flex: none; display: flex; align-items: center; white-space: nowrap; }
+.chip {
+  border: 0; border-radius: 999px; background: var(--shade);
+  padding: .45em 1em; margin-right: .8rem; font-size: 1.05rem; cursor: pointer;
+}
+body[data-flood="snap-go"] .chip { background: rgba(14, 11, 51, .14); }
+.top-code { font-size: 1.5rem; margin-left: .6rem; }
+.top-code b { font-family: var(--display); font-weight: 400; letter-spacing: .08em; color: var(--sun); }
+body[data-flood="snap-go"] .top-code b { color: inherit; }
+
+#stage { position: absolute; top: 5rem; left: 0; right: 0; bottom: 0; padding: 0 2.5rem 2.5rem; }
+#note {
+  position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
+  background: var(--ink); color: var(--chalk); padding: .7em 1.4em; border-radius: 999px; z-index: 5;
+}
+
+.center { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.big-msg { font-family: var(--display); font-size: 4.5rem; line-height: 1.05; }
+.center .hint { margin-top: 1rem; font-size: 1.5rem; max-width: 28em; }
+.center .btn { margin-top: 2.5rem; font-size: 1.9rem; }
+.hint { font-size: 1.25rem; opacity: .85; }
+.g-round { font-size: 1.5rem; font-weight: 700; opacity: .8; }
+
+.tv .rows { font-size: 1.45rem; }
+
+/* Lobby */
+.lobby { height: 100%; display: flex; align-items: center; }
+.lobby-join { flex: 0 0 44%; text-align: center; }
+.lobby-lead { font-size: 1.9rem; font-weight: 700; }
+.qr { width: 21rem; height: 21rem; margin: 1.3rem auto 1.1rem; padding: 1.9rem; background: var(--chalk); border-radius: 1.8rem; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.lobby-or { font-size: 1.5rem; }
+.code { font-family: var(--display); font-size: 9rem; line-height: 1; letter-spacing: .1em; margin-right: -.1em; color: var(--sun); }
+.lobby-side { flex: 1; padding-left: 4rem; }
+.lobby-side h1 { font-size: 3.8rem; }
+.seats { list-style: none; margin: 1.6rem 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; grid-gap: .9rem 2rem; }
+.seats li { display: flex; align-items: center; height: 3.6rem; font-size: 1.8rem; font-weight: 700; min-width: 0; }
+.seats li span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.seats .tok { font-size: 3.4rem; margin-right: 1rem; animation: pop .35s cubic-bezier(.16, 1, .3, 1); }
+.seats .is-off { opacity: .45; }
+.seats .is-empty { font-weight: 500; opacity: .4; }
+.seats .is-empty::before {
+  content: ""; flex: none; width: 3.4rem; height: 3.4rem; margin-right: 1rem;
+  border-radius: 50%; border: .18rem dashed var(--chalk);
+}
+.lobby-go { display: flex; align-items: center; }
+.lobby-go .btn { font-size: 2rem; flex: none; }
+.lobby-side .hint { margin-top: 1.1rem; max-width: 30em; }
+/* What to play: two round buttons step through the choices, so a TV remote
+   can reach them like any other button. */
+.picker { display: flex; align-items: center; background: var(--shade); border-radius: 999px; padding: .35rem; margin-right: 1.5rem; }
+.picker-step { flex: none; width: 3rem; height: 3rem; padding: .8rem; border: 0; border-radius: 50%; background: var(--chalk); color: var(--ink); cursor: pointer; }
+.picker-now { min-width: 10rem; padding: 0 .9rem; text-align: center; font-family: var(--display); font-size: 1.8rem; line-height: 1; white-space: nowrap; }
+#pick-how { min-height: 3.7em; }
+
+/* Game intro */
+.intro { height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.intro h1 { font-size: 15rem; line-height: 1; margin-left: -.04em; padding-bottom: .1em; }
+.intro-how { font-size: 2.6rem; line-height: 1.25; font-weight: 700; max-width: 24em; margin: 1.2rem 0 3rem; }
+.intro .timebar { max-width: 40rem; }
+body[data-flood="snap"] .intro h1, body[data-flood="standoff"] .intro h1 { color: var(--sun); }
+
+/* Scores and final */
+.scores, .final { max-width: 56rem; margin: 0 auto; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+.scores h1 { font-size: 3.6rem; margin-bottom: 1.6rem; }
+.final-head { display: flex; align-items: center; margin-bottom: 1.6rem; }
+.final-head h1 { font-size: 5rem; color: var(--sun); }
+.tok-hero { font-size: 7rem; margin-right: 1.6rem; animation: pop .6s cubic-bezier(.16, 1, .3, 1); }
+.final-foot { display: flex; align-items: center; margin-top: 1.2rem; }
+.final-foot .btn { font-size: 1.8rem; margin-right: 1.6rem; flex: none; }
+
+/* Tokens that show who has answered */
+.slots { display: flex; justify-content: center; flex-wrap: wrap; }
+.slot { position: relative; margin: 0 .7rem; text-align: center; opacity: .35; transition: opacity .15s, transform .15s; }
+.slot .tok { font-size: 4.6rem; display: block; }
+.slot i { display: block; font-style: normal; font-weight: 700; font-size: 1.2rem; height: 1.6rem; margin-top: .3rem; }
+.slot.is-ok { opacity: 1; transform: translateY(-.6rem); }
+.slot.is-bad { opacity: 1; }
+.slot.is-bad .tok { box-shadow: 0 0 0 .05em var(--ink), 0 0 0 .14em var(--pink); }
+.slot.is-bad::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 2.15rem; height: .35rem;
+  background: var(--pink); border-radius: 1rem; transform: rotate(-35deg);
+}
+
+/* Snap */
+.snap { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.snap-cue { flex: 1; display: flex; align-items: center; font-family: var(--display); font-size: 13rem; line-height: 1; }
+.snap-cue:empty { display: none; }
+body[data-flood="snap-go"] .snap-cue { font-size: 21rem; }
+.snap .rows { width: 50rem; margin: auto 0; text-align: left; }
+.snap .rows:empty { display: none; }
+.snap .slots { padding-bottom: 1rem; }
+
+/* Pad games: the board, a headline above it, live scores beside it. */
+.pv { height: 100%; display: flex; flex-direction: column; }
+.pv-msg { flex: none; height: 3.4rem; margin-top: .7rem; text-align: center; font-family: var(--display); font-size: 2.4rem; line-height: 3.4rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pv-main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.pv .pads { width: 30.5rem; height: 30.5rem; flex: none; }
+.pv .pads-3 { --tok: 6.2rem; }
+.pv .pads-4 { --tok: 4.5rem; }
+.pv .pad { cursor: default; }
+.pv-count, .p-count {
+  position: absolute; left: 0; right: 0; top: 34%; text-align: center; z-index: 3; pointer-events: none;
+  font-family: var(--display); font-size: 20rem; line-height: 1; text-shadow: 0 .6rem 0 var(--ink);
+}
+.plus {
+  position: absolute; left: 0; right: 0; top: 50%; text-align: center; z-index: 2;
+  font-family: var(--display); font-size: 3rem; line-height: 1; color: var(--sun);
+  text-shadow: 0 .12rem 0 var(--ink); animation: rise .6s ease-out forwards; pointer-events: none;
+}
+.live { list-style: none; margin: 0 0 0 4rem; padding: 0; width: 22rem; }
+.live li {
+  display: flex; align-items: center; height: 3.4rem; margin-bottom: .5rem; padding: 0 1.2rem 0 .4rem;
+  background: var(--shade); border-radius: 999px; font-size: 1.5rem;
+}
+.live .tok { font-size: 2.7rem; margin-right: .7rem; }
+.live .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.live b { font-family: var(--display); font-weight: 400; font-size: 1.7rem; }
+.live .is-out { opacity: .45; }
+.live .is-out .name { text-decoration: line-through; }
+.live .is-spot { background: var(--chalk); color: var(--ink); }
+
+/* Copycat: arrows. The same pad is drawn on the phone. */
+.arr { display: block; width: 100%; height: 100%; fill: currentColor; }
+.arr1 { transform: rotate(90deg); }
+.arr2 { transform: rotate(180deg); }
+.arr3 { transform: rotate(270deg); }
+.key { border-radius: 22%; padding: 16%; background: var(--shade); color: var(--chalk); }
+.key0.is-lit { background: var(--sun); color: var(--ink); }
+.key1.is-lit { background: #FF6B5E; color: var(--ink); }
+.key2.is-lit { background: #5FE3B0; color: var(--ink); }
+.key3.is-lit { background: #7CCBFF; color: var(--ink); }
+.dpad { display: grid; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr 1fr; }
+.dpad .key0 { grid-column: 2; grid-row: 1; }
+.dpad .key1 { grid-column: 3; grid-row: 2; }
+.dpad .key2 { grid-column: 2; grid-row: 3; }
+.dpad .key3 { grid-column: 1; grid-row: 2; }
+
+.copy { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.copy .dpad { width: 25rem; height: 25rem; grid-gap: .6rem; margin: .8rem 0; flex: none; }
+.copy .key { transition: transform .08s; }
+.copy .key.is-lit { transform: scale(1.12); }
+.copy-msg { font-family: var(--display); font-size: 3.2rem; line-height: 1.1; margin: 1rem 0; }
+.timebar-short { width: 34rem; margin-bottom: 2rem; }
+.seq { display: flex; justify-content: center; margin-bottom: 1.4rem; }
+.seq:empty { display: none; }
+.seq .key { display: block; width: 4.6rem; height: 4.6rem; margin: 0 .3rem; padding: .75rem; }
+.seq .arr { width: 3.1rem; height: 3.1rem; }
+.copy .rows { width: 46rem; text-align: left; }
+
+/* Blackout */
+.bo { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.bo-label { font-size: 2.4rem; font-weight: 700; margin-top: 1.5rem; }
+.bo-clock {
+  font-family: var(--display); font-size: 17rem; line-height: 1.05;
+  font-variant-numeric: tabular-nums; min-width: 4.2em; margin-bottom: 1rem;
+}
+.bo-clock.is-target { color: var(--sun); }
+.bo-clock.is-dark { opacity: .16; }
+.bo-clock.is-small { font-size: 6rem; margin-bottom: 1.5rem; }
+.bo .rows { width: 50rem; text-align: left; }
+
+/* Dash */
+.dash { height: 100%; display: flex; flex-direction: column; }
+.dash-count { position: absolute; left: 0; right: 0; top: 32%; text-align: center; font-family: var(--display); font-size: 20rem; line-height: 1; z-index: 2; pointer-events: none; text-shadow: 0 .6rem 0 var(--ink); }
+.lanes { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.lane { display: flex; align-items: center; height: 4rem; margin: .22rem 0; }
+.lane-name { flex: 0 0 13rem; font-size: 1.5rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.track { position: relative; flex: 1; height: 100%; background: var(--shade); border-radius: 999px; border-right: .5rem solid var(--chalk); }
+.runner { position: absolute; left: 0; top: .25rem; font-size: 3.5rem; line-height: 0; transition: left .16s linear, transform .16s linear; }
+.lane-end { flex: 0 0 11rem; padding-left: 1.2rem; font-family: var(--display); font-size: 1.7rem; white-space: pre; }
+
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+@keyframes rise { from { transform: translateY(-50%); opacity: 1; } to { transform: translateY(-190%); opacity: 0; } }
+@keyframes pad-pop { from { transform: scale(.55); } }
+@keyframes fizz { from { transform: scale(.86) rotate(-7deg); } to { transform: scale(1.06) rotate(7deg); } }
+@keyframes fx-flash { from { background-color: var(--fc, var(--chalk)); } }
+@keyframes shake { 20% { transform: translateX(-4%); } 40% { transform: translateX(4%); } 60% { transform: translateX(-3%); } 80% { transform: translateX(2%); } }
+
+/* A phone or tablet held upright can host too. */
+@media (max-aspect-ratio: 1/1) {
+  html.tv { font-size: 2.1vw; }
+  .tv body { height: auto; min-height: 100vh; overflow: auto; }
+  #stage { position: relative; top: 0; padding-top: 6rem; min-height: 100vh; }
+  .lobby { flex-direction: column; }
+  .lobby-join { flex: none; margin-bottom: 3rem; }
+  .lobby-side { padding-left: 0; }
+  .pv-main { flex-direction: column; }
+  .live { margin: 2rem 0 0; }
+}
+
+/* ============================================================= phone */
+
+html.phone, .phone body { height: 100%; }
+.phone body {
+  min-height: 0; overflow: hidden;
+  display: flex; flex-direction: column;
+  -webkit-user-select: none; user-select: none;
+  touch-action: manipulation; overscroll-behavior: none;
+}
+#bar { flex: none; display: flex; align-items: center; padding: .6rem .9rem; }
+#bar .tok { font-size: 2.2rem; margin-right: .6rem; }
+#bar-name { flex: 1; min-width: 0; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#bar-score { font-family: var(--display); font-size: 1.4rem; }
+.phone #stage { position: relative; top: auto; flex: 1; min-height: 0; padding: .5rem 1rem 1.2rem; display: flex; flex-direction: column; }
+.phone #note { bottom: auto; top: .6rem; white-space: nowrap; }
+
+.p-center { flex: 1; display: flex; flex-direction: column; align-items: center; text-align: center; overflow-y: auto; }
+/* Centred when it fits, scrollable from the top when it doesn't. */
+.p-center > :first-child { margin-top: auto; }
+.p-center > :last-child { margin-bottom: auto; }
+.p-center h1 { font-size: 2.6rem; margin-top: 1rem; }
+.p-center > p { margin-top: .8rem; max-width: 20em; font-size: 1.1rem; }
+.p-center .btn { margin-top: 1.6rem; min-width: 14rem; }
+.p-center .seg { margin-top: 1.6rem; }
+.p-center .link { margin-top: 1rem; }
+#vip p { margin-top: 1.3rem; max-width: 20em; }
+.tok-big { font-size: 8.5rem; }
+.p-center > .p-place { font-family: var(--display); font-size: 6.5rem; line-height: 1; color: var(--sun); }
+
+/* Lobby of a room without a big screen: this phone shows the way in. */
+.p-code-lead { font-weight: 700; }
+.p-center > .p-code { margin-top: 0; max-width: none; font-family: var(--display); font-size: 3.8rem; line-height: 1; letter-spacing: .1em; margin-right: -.1em; color: var(--sun); }
+.p-qr { flex: none; width: 8.5rem; height: 8.5rem; padding: .6rem; margin: .6rem auto 0; border-radius: 1rem; }
+.p-people { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; }
+.p-people:empty { display: none; }
+.p-people li { display: flex; align-items: center; margin: .2rem .55rem; font-weight: 700; }
+.p-people .tok { font-size: 1.8rem; margin-right: .4rem; }
+.p-people .is-off { opacity: .45; }
+#vip { width: 100%; max-width: 21rem; }
+.p-label { display: block; margin-top: 1rem; font-weight: 700; }
+.p-select { margin-top: .4rem; font-size: 1.05rem; padding: .7rem .8rem; }
+#vip .soft { margin-top: .5rem; font-size: .95rem; }
+#vip .btn { margin-top: 1.1rem; }
+#vip .seg { margin-top: 1rem; }
+
+/* Standings on a phone, for rooms where the phone is all there is. */
+.p-rows { list-style: none; margin: 1.2rem 0 0; padding: 0; width: 100%; max-width: 22rem; }
+.p-rows li { display: flex; align-items: center; height: 2.7rem; margin-bottom: .3rem; padding: 0 1rem 0 .3rem; background: var(--shade); border-radius: 999px; text-align: left; }
+.p-rows .is-me { background: var(--ink); }
+.p-rows .place { flex: none; width: 1.9rem; text-align: center; font-family: var(--display); }
+.p-rows .tok { font-size: 2rem; margin-right: .5rem; }
+.p-rows .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; }
+.p-rows .gain { margin-right: .8rem; opacity: .85; }
+.p-rows .pts { font-family: var(--display); font-size: 1.15rem; color: var(--sun); }
+.recovery { margin-top: 1.6rem; max-width: 20rem; font-size: .95rem; }
+.recovery summary { cursor: pointer; text-decoration: underline; text-underline-offset: .2em; }
+.recovery b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.4rem; letter-spacing: .05em; color: var(--sun); margin: .5rem 0; -webkit-user-select: text; user-select: text; }
+.p-signup { flex: 1; overflow-y: auto; padding-top: 1rem; -webkit-user-select: text; user-select: text; }
+.p-signup h2 { font-size: 2.3rem; }
+.p-signup .lead { margin: .5rem 0 0; }
+/* The button that switches language, under the form. */
+.p-signup > .link { display: block; margin: 1.6rem auto 0; }
+
+.p-msg { flex: none; min-height: 3.2em; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 1.25rem; font-weight: 700; line-height: 1.25; padding: .3rem 0; }
+.p-game { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+
+/* One huge button: Snap and Blackout. */
+.bigbtn {
+  flex: 1; min-height: 0; width: 100%;
+  border: 0; border-radius: 2.2rem;
+  background: var(--chalk); color: var(--ink);
+  font-family: var(--display); font-size: 5rem;
+  box-shadow: 0 .8rem 0 rgba(0, 0, 0, .45);
+  margin-bottom: .8rem; cursor: pointer;
+}
+.bigbtn:active { transform: translateY(.5rem); box-shadow: 0 .3rem 0 rgba(0, 0, 0, .45); }
+.bigbtn.is-ok { background: #5FE3B0; }
+.bigbtn.is-bad { background: var(--pink); color: var(--chalk); }
+.bigbtn.is-off { background: var(--shade); color: var(--chalk); box-shadow: none; }
+
+/* Pad games on a phone: the whole board, or a blank copy of the one on TV. */
+.p-game .pads { flex: 1; min-height: 0; margin-bottom: .4rem; }
+.p-game .pads-3 { --tok: 20vw; }
+.p-game .pads-4 { --tok: 15vw; grid-gap: .5rem; }
+.p-msg.is-you, .seam.is-you { color: var(--sun); }
+.p-count { font-size: 11rem; text-shadow: 0 .4rem 0 var(--ink); }
+
+/* On the table: two big pads and nothing else. The seam between them
+   carries one line of news, small, because it will be read upside down
+   by half the table anyway. */
+.phone #stage.is-table { padding: .5rem; }
+.pads-table { display: flex; flex-direction: column; padding: 0; background: none; border-radius: 0; margin-bottom: 0; }
+.pads-table .pad { flex: 1; border-radius: 2rem; --tok: 44vw; }
+.seam { flex: none; height: 2.3rem; line-height: 2.3rem; text-align: center; font-weight: 700; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (orientation: landscape) {
+  .pads-table { flex-direction: row; }
+  .pads-table .pad { --tok: 44vh; }
+  .seam { width: .5rem; height: auto; font-size: 0; }
+}
+
+/* Copycat pad */
+.p-game .dpad { flex: 1; min-height: 0; width: 100%; max-width: 62vh; margin: 0 auto; grid-gap: .5rem; }
+.p-game .dpad .key { border: 0; cursor: pointer; padding: 18%; }
+.p-game .dpad .key:active { transform: scale(.94); }
+.p-game .dpad.is-off { opacity: .3; }
+.dots { flex: none; display: flex; justify-content: center; height: 1.6rem; margin: .6rem 0; }
+.dots i { width: .9rem; height: .9rem; margin: 0 .25rem; border-radius: 50%; background: var(--shade); }
+.dots i.is-on { background: var(--sun); }
+
+/* Dash: two thumbs */
+.p-track { flex: none; height: 1.2rem; background: var(--shade); border-radius: 999px; overflow: hidden; margin-bottom: .8rem; }
+.p-track i { display: block; height: 100%; width: 100%; background: var(--chalk); transform: scaleX(0); transform-origin: left center; transition: transform .1s linear; }
+.lr { flex: 1; min-height: 0; display: flex; }
+.lr button {
+  flex: 1; border: 0; border-radius: 1.8rem; margin-bottom: .8rem;
+  background: var(--shade); color: var(--chalk);
+  font-family: var(--display); font-size: 2.2rem; cursor: pointer;
+  box-shadow: 0 .6rem 0 rgba(0, 0, 0, .35);
+}
+.lr button:first-child { margin-right: .7rem; }
+.lr button.is-next { background: var(--sun); color: var(--ink); }
+.lr button:active { transform: translateY(.35rem); box-shadow: 0 .25rem 0 rgba(0, 0, 0, .35); }
+
+@media (prefers-reduced-motion: reduce) {
+  body, .slot, .runner, .copy .key { transition: none !important; }
+  .seats .tok, .tok-hero, .pad .tok, .plus, .pad.fx-boom { animation: none !important; }
+  /* The fizzing token stays recognisable without the wobble. */
+  .pad[data-k="fuse"] { box-shadow: inset 0 0 0 .45rem var(--sun), inset 0 0 0 .9rem var(--ink); }
+}

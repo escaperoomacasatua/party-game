@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" class="tv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rumpus: big screen</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-flood="lobby">
+  <header id="top">
+    <a class="top-mark" href="index.html" tabindex="-1">Rumpus</a>
+    <p id="top-mid"></p>
+    <div id="top-actions">
+      <button class="chip" id="quit" hidden data-t>End match</button>
+      <button class="chip" id="sound" data-t>Sound on</button>
+      <button class="chip" id="full" data-t>Full screen</button>
+      <span class="chip" data-lang-switch></span>
+      <span class="top-code"><span data-t>Room</span> <b id="top-code"></b></span>
+    </div>
+  </header>
+  <main id="stage">
+    <div class="center"><p class="big-msg" data-t>Opening a room</p></div>
+  </main>
+  <div id="note" role="status" hidden></div>
+
+  <script src="vendor/qrcode.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/it.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/sfx.js"></script>
+  <script src="js/host.js"></script>
+</body>
+</html>
